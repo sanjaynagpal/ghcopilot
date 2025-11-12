@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A modern task manager application to organize your daily tasks">
+    <title>Task Manager</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main class="container">
+        <section class="task-manager">
+            <header class="app-header">
+                <h1>My Tasks</h1>
+                <p class="subtitle">Stay organized and track your daily tasks</p>
+            </header>
+
+            <!-- Task Input Section -->
+            <section class="input-section">
+                <form id="taskForm" class="task-form">
+                    <div class="input-group">
+                        <label for="taskInput" class="sr-only">Enter a new task</label>
+                        <input
+                            type="text"
+                            id="taskInput"
+                            class="task-input"
+                            placeholder="Add a new task..."
+                            aria-label="Enter a new task"
+                            required
+                        >
+                        <button
+                            type="submit"
+                            class="btn btn-primary"
+                            aria-label="Add task"
+                        >
+                            Add Task
+                        </button>
+                    </div>
+                    <div id="errorMessage" class="error-message" role="alert" aria-live="polite"></div>
+                </form>
+            </section>
+
+            <!-- Task Stats Section -->
+            <section class="task-stats">
+                <div class="stat-item">
+                    <span class="stat-label">Total:</span>
+                    <span class="stat-value" id="totalCount">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Completed:</span>
+                    <span class="stat-value" id="completedCount">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Remaining:</span>
+                    <span class="stat-value" id="remainingCount">0</span>
+                </div>
+            </section>
+
+            <!-- Tasks List Section -->
+            <section class="tasks-section">
+                <div class="filter-buttons">
+                    <button
+                        class="filter-btn active"
+                        data-filter="all"
+                        aria-pressed="true"
+                        aria-label="Show all tasks"
+                    >
+                        All
+                    </button>
+                    <button
+                        class="filter-btn"
+                        data-filter="active"
+                        aria-pressed="false"
+                        aria-label="Show active tasks"
+                    >
+                        Active
+                    </button>
+                    <button
+                        class="filter-btn"
+                        data-filter="completed"
+                        aria-pressed="false"
+                        aria-label="Show completed tasks"
+                    >
+                        Completed
+                    </button>
+                </div>
+
+                <div id="tasksList" class="tasks-list" role="list">
+                    <!-- Tasks will be rendered here -->
+                </div>
+
+                <div id="emptyState" class="empty-state">
+                    <p>No tasks yet. Add one to get started!</p>
+                </div>
+            </section>
+
+            <!-- Clear Completed Section -->
+            <section class="actions-section">
+                <button
+                    id="clearCompleted"
+                    class="btn btn-secondary"
+                    aria-label="Clear all completed tasks"
+                >
+                    Clear Completed
+                </button>
+            </section>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
